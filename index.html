@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen Strategic Capital</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="stylesheet" href="css/main.css?v=33">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    
+    <!-- ===== IMPORTANT NOTICE MODAL (c.capital style) ===== -->
+    <div id="notice-overlay" class="notice-overlay" style="display:flex;">
+        <div class="notice-box">
+            <h2 class="notice-title" id="notice-title-en">Important Notice</h2>
+            <h2 class="notice-title" id="notice-title-zh" style="display:none;">重要声明</h2>
+
+            <div class="notice-body" id="notice-body-en">
+                <p>You are accessing the website of Lumen Strategic Capital PTE. LTD., a licensed fund management company incorporated in Singapore.</p>
+                <p>This website is for informational purposes only. Nothing contained herein constitutes an offer to sell, an invitation, solicitation, or recommendation to purchase any fund interests, securities, or other financial products. Any fund products or investment strategies are available solely to qualified investors, institutional investors, or professional investors who meet applicable legal and regulatory requirements.</p>
+                <p>Investments involve risk. Past performance is not indicative of future results. No target return, historical performance, or strategy expectation shall be construed as a guarantee of fixed income, minimum return, capital preservation, or risk-free commitment.</p>
+                <p>Lumen Strategic Capital PTE. LTD. bears no responsibility for any damages arising from reliance on the information contained on this website.</p>
+            </div>
+
+            <div class="notice-body" id="notice-body-zh" style="display:none;">
+                <p>您正在访问Lumen Strategic Capital PTE. LTD.的官方网站。本公司为依法在新加坡注册成立的持牌基金管理公司。</p>
+                <p>本网站内容仅供一般信息参考，不构成任何证券、基金份额、集体投资计划或其他金融产品的要约、邀请、建议或招揽。任何基金产品或投资策略仅面向符合相关法律法规要求的合格投资人、机构投资人或专业投资人。</p>
+                <p>投资涉及风险，过往表现不代表未来结果。任何目标收益、历史表现或策略预期均不构成固定收益、最低收益、保本或无风险承诺。</p>
+                <p>投资人应在作出任何投资决定前，阅读相关基金文件，并根据自身情况寻求独立的法律、税务及财务建议。</p>
+            </div>
+
+            <button class="notice-btn" onclick="dismissNotice()">
+                <span id="notice-btn-en">Ok, I understand</span>
+                <span id="notice-btn-zh" style="display:none;">我已了解</span>
+            </button>
+        </div>
+    </div>
+    <!-- ===== END NOTICE MODAL ===== -->
+
+    <canvas id="world-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/images/logo_icon.png" alt="Lumen Strategic Capital">
+            <span class="logo-wordmark">
+                <span class="logo-name">LUMEN</span>
+            </span>
+        </div>
+        <div class="nav-right-wrap" style="display:flex; align-items:center; gap:36px;">
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="nav-about">About</a></li>
+                <li><a href="#services" data-i18n="nav-services">Services</a></li>
+                <li><a href="#criteria" data-i18n="nav-criteria">Criteria</a></li>
+                <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
+            </ul>
+            <div id="langToggle" onclick="toggleLanguage()">
+                <span id="lang-en-btn">EN</span>
+                <span style="opacity:0.2; margin:0 1px;">|</span>
+                <span id="lang-zh-btn">中</span>
+            </div>
+            <div class="hamburger" id="mobile-menu-btn">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content">
+            <span class="title-main" data-i18n="hero-title">Lumen Strategic</span>
+            <span class="title-sub" data-i18n="hero-sub">STRATEGIC CAPITAL MANAGEMENT &amp; ALTERNATIVE INVESTMENT SOLUTIONS</span>
+            <p class="hero-desc" data-i18n="hero-desc">We are a Singapore-based licensed fund management company, dedicated to providing cross-market, cross-cycle asset allocation and alternative investment solutions for qualified investors and professional institutions.</p>
+            <a href="#contact" class="cta-button">
+                <span data-i18n="hero-btn">Partner With Us</span>
+            </a>
+        </div>
+    <div class="hero-photo-panel">
+        <img src="/images/hero-bg.jpg" alt="Lumen Strategic Capital" loading="eager">
+    </div>
+    </main>
+
+    <section id="about" class="content-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="about-title">Why Lumen Strategic</h2>
+            <div class="section-subtitle" data-i18n="about-sub">Professional Market Making Infrastructure</div>
+            <div style="max-width:680px;">
+                <p style="margin-bottom:22px;" data-i18n="about-p1">Lumen Strategic Capital PTE. LTD. is headquartered in Singapore, providing fund services centered on primary market investments and secondary market strategy allocation for qualified investors and professional institutions.</p>
+                <p data-i18n="about-p2">Our team has extensive experience in fund management, capital markets, and cross-asset allocation, having participated in managing and allocating institutional capital exceeding USD 800 million. We adhere to risk control, strategic discipline, and compliance processes as our core principles.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <div class="stat-number">LFMC</div>
+                    <div class="stat-label" data-i18n="stat-lbl-1">Singapore Licensed<br>Fund Manager</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">US$800M+</div>
+                    <div class="stat-label" data-i18n="stat-lbl-2">Institutional Capital<br>Experience</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" style="font-size:34px; letter-spacing:-1px;">Multi&#8209;Strategy</div>
+                    <div class="stat-label" data-i18n="stat-lbl-3">Cross-Market<br>Coverage</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="content-section dark-bg">
+        <div class="container">
+            <h2 class="section-title" data-i18n="srv-title">Core Services</h2>
+            <div class="section-subtitle" data-i18n="srv-sub">Your All-In-One Market Making Engine</div>
+            <div class="srv-cards-wrap">
+                <!-- Card 1 -->
+                <div class="srv-card">
+                    <div class="srv-card-icon-wrap">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#b8892a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" stroke-dasharray="12 8" stroke-opacity="0.5"/>
+                            <path d="M7 10 L12 5 L17 10" stroke-width="1.8"/>
+                            <path d="M7 14 L12 19 L17 14" stroke-width="1.8"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="srv-card1-t">Primary Market Investments</h3>
+                    <p data-i18n="srv-card1-p"></p>
+                </div>
+                <!-- Card 2 -->
+                <div class="srv-card srv-card-wide">
+                    <div class="srv-card-header">
+                        <div class="srv-card-icon-wrap">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b8892a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="14" width="4" height="6"/>
+                                <rect x="10" y="6" width="4" height="14"/>
+                                <rect x="16" y="10" width="4" height="10"/>
+                            </svg>
+                        </div>
+                        <div class="srv-card-header-text">
+                            <h3 data-i18n="srv-card2-main-t">Public Market Strategies</h3>
+                            <p data-i18n="srv-card2-main-p"></p>
+                        </div>
+                    </div>
+                    <div class="srv-sub-cards">
+                        <div class="srv-sub-card">
+                            <h4 data-i18n="srv-card2-t"></h4>
+                            <p data-i18n="srv-card2-p"></p>
+                        </div>
+                        <div class="srv-sub-card">
+                            <h4 data-i18n="srv-card3-t"></h4>
+                            <p data-i18n="srv-card3-p"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="srv-note" data-i18n="srv-note"></p>
+        </div>
+    </section>
+
+    <section id="criteria" class="content-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="crit-title">Partnership Criteria</h2>
+            <div class="section-subtitle" data-i18n="crit-sub">What We Look For</div>
+            <div class="criteria-content" style="max-width:840px;">
+                <div class="criteria-item">
+                    <div class="criteria-number">01</div>
+                    <div class="criteria-text">
+                        <div class="criteria-label" data-i18n="crit-lbl-1"></div>
+                        <p data-i18n="crit-p-1"></p>
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-number">02</div>
+                    <div class="criteria-text">
+                        <div class="criteria-label" data-i18n="crit-lbl-2"></div>
+                        <p data-i18n="crit-p-2"></p>
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-number">03</div>
+                    <div class="criteria-text">
+                        <div class="criteria-label" data-i18n="crit-lbl-3"></div>
+                        <p data-i18n="crit-p-3"></p>
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-number">04</div>
+                    <div class="criteria-text">
+                        <div class="criteria-label" data-i18n="crit-lbl-4"></div>
+                        <p data-i18n="crit-p-4"></p>
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-number">05</div>
+                    <div class="criteria-text">
+                        <div class="criteria-label" data-i18n="crit-lbl-5"></div>
+                        <p data-i18n="crit-p-5"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="content-section dark-bg">
+        <div class="container">
+            <h2 class="section-title" data-i18n="cnt-title">Get In Touch</h2>
+            <div class="section-subtitle"><span data-i18n="cnt-sub"></span></div>
+            <p data-i18n="cnt-desc" style="max-width:640px; color:#555; font-size:15px; margin:-12px 0 44px; line-height:1.75;"></p>
+            <div class="form-container">
+                <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="frm-l1">Name / Institution Name *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="frm-l2">Contact Email *</label>
+                            <input type="email" name="contact_email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="frm-l3">Investor Type *</label>
+                            <select name="investor_type" required>
+                                <option value="" disabled selected data-i18n="frm-l3">Select...</option>
+                                <option value="1" data-i18n="frm-type-op1">Qualified Individual Investor</option>
+                                <option value="2" data-i18n="frm-type-op2">Family Office</option>
+                                <option value="3" data-i18n="frm-type-op3">Fund / Asset Manager</option>
+                                <option value="4" data-i18n="frm-type-op4">Corporate / Industrial Capital</option>
+                                <option value="5" data-i18n="frm-type-op5">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="frm-l4">Areas of Interest *</label>
+                            <select name="interest" required>
+                                <option value="" disabled selected data-i18n="frm-l4">Select...</option>
+                                <option value="1" data-i18n="frm-int-op1">Primary Market Investments</option>
+                                <option value="2" data-i18n="frm-int-op2">Systematic Quantitative Strategies</option>
+                                <option value="3" data-i18n="frm-int-op3">Active Multi-Asset Strategies</option>
+                                <option value="4" data-i18n="frm-int-op4">Comprehensive Allocation Solutions</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="frm-l5">Expected Investment Size (USD)</label>
+                        <input type="text" name="investment_size">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="frm-l6">Investment Horizon &amp; Partnership Needs *</label>
+                        <textarea name="needs" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"><span data-i18n="frm-btn">Submit Application</span></button>
+                    <p class="form-note"><span data-i18n="frm-note"></span></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col" style="flex:2; min-width:260px;">
+                <h4>Lumen Strategic Capital PTE. LTD.</h4>
+                <p data-i18n="ft-1"></p>
+            </div>
+            <div class="footer-col" style="flex:1; min-width:180px;">
+                <h4 data-i18n="ft-3">Contact</h4>
+                <p><a href="mailto:contact@lumenstrategic.com">contact@lumenstrategic.com</a></p>
+                <p>1 Marina Boulevard, Level 20 Suite 2018<br>NTUC Building, Singapore 018989</p>
+            </div>
+            <div class="footer-col" style="flex:1; min-width:140px;">
+                <h4 data-i18n="ft-nav">Navigation</h4>
+                <ul>
+                    <li><a href="#about" data-i18n="nav-about"></a></li>
+                    <li><a href="#services" data-i18n="nav-services"></a></li>
+                    <li><a href="#criteria" data-i18n="nav-criteria"></a></li>
+                    <li><a href="#contact" data-i18n="nav-contact"></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="ft-legal"></p>
+            <p data-i18n="ft-copy"></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js?v=28"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+        window.BACKEND_API_URL = "/api/submit";
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const data = Object.fromEntries(new FormData(form).entries());
+            const ts = form.querySelector('[name="investor_type"]');
+            const is = form.querySelector('[name="interest"]');
+            if (ts.selectedIndex > 0) data.investor_type = ts.options[ts.selectedIndex].text;
+            if (is.selectedIndex > 0) data.interest = is.options[is.selectedIndex].text;
+            const btn = form.querySelector('button[type="submit"]');
+            const orig = btn.innerText; btn.innerText = "Submitting..."; btn.disabled = true;
+            fetch(window.BACKEND_API_URL, {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(() => { alert(currentLang==='zh'?"合作申请提交成功！我们会尽快联系您。":"Application submitted successfully!"); form.reset(); })
+            .catch(() => { alert(currentLang==='zh'?"提交失败，请稍后重试。":"Submission failed, please try again."); })
+            .finally(() => { btn.innerText = orig; btn.disabled = false; });
+        }
+    </script>
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const links = document.querySelector('.nav-links');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('open'); links.classList.toggle('open');
+            });
+            links.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    btn.classList.remove('open'); links.classList.remove('open');
+                });
+            });
+        }
+    </script>
+
+    <script>
+        // Notice modal
+        function dismissNotice() {
+            sessionStorage.setItem('noticeDismissed', '1');
+            document.getElementById('notice-overlay').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        (function() {
+            if (sessionStorage.getItem('noticeDismissed')) {
+                document.getElementById('notice-overlay').style.display = 'none';
+            } else {
+                document.body.style.overflow = 'hidden';
+            }
+        })();
+
+        // Sync notice language with site language
+        const _origToggle = window.toggleLanguage;
+        document.addEventListener('DOMContentLoaded', function() {
+            // patch toggleLanguage to also update notice modal text
+            const origFn = window.toggleLanguage;
+            if (origFn) {
+                window.toggleLanguage = function() {
+                    origFn();
+                    updateNoticeLang();
+                };
+            }
+            updateNoticeLang();
+        });
+
+        function updateNoticeLang() {
+            const isZH = (typeof currentLang !== 'undefined') && currentLang === 'zh';
+            document.getElementById('notice-title-en').style.display = isZH ? 'none' : '';
+            document.getElementById('notice-title-zh').style.display = isZH ? '' : 'none';
+            document.getElementById('notice-body-en').style.display  = isZH ? 'none' : '';
+            document.getElementById('notice-body-zh').style.display  = isZH ? '' : 'none';
+            document.getElementById('notice-btn-en').style.display   = isZH ? 'none' : '';
+            document.getElementById('notice-btn-zh').style.display   = isZH ? '' : 'none';
+        }
+    </script>
+
+</body>
+</html>
